@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SBMS | Seminar Block Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="branding">
+            <h1>SBMS</h1>
+            <p>Seminar Block Management System</p>
+        </div>
+
+        <div class="college-name">
+            RV College of Engineering
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+
+            <div class="section-heading">
+                <h2>Dashboard</h2>
+
+                <div class="date-control">
+                    <label for="selectedDate">Select Date</label>
+                    <input type="date" id="selectedDate">
+                </div>
+            </div>
+
+            <p class="operating-hours">
+                Operating Hours: 9:00 AM - 4:30 PM
+            </p>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Total Bookings</h3>
+                    <p id="totalBookings">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Peak Occupancy</h3>
+                    <p id="peakOccupancy">0 / 5</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Block Operating Hours</h3>
+                    <p id="operatingHours">0 hrs</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Room Utilization</h3>
+                    <p id="roomUtilization">0%</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- New Booking Form -->
+        <section class="panel">
+
+            <h2>New Seminar Booking</h2>
+
+            <form id="bookingForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="lecturerName">
+                            Lecturer Name
+                        </label>
+                        <input type="text"
+                               id="lecturerName"
+                               placeholder="Enter lecturer name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventName">
+                            Seminar / Event Title
+                        </label>
+                        <input type="text"
+                               id="eventName"
+                               placeholder="Enter seminar title"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="room">
+                            Select Seminar Room
+                        </label>
+
+                        <select id="room" required>
+                            <option value="">Select Room</option>
+                            <option value="1">Room 1</option>
+                            <option value="2">Room 2</option>
+                            <option value="3">Room 3</option>
+                            <option value="4">Room 4</option>
+                            <option value="5">Room 5</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startTime">Start Time</label>
+                        <select id="startTime" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endTime">End Time</label>
+                        <select id="endTime" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Booking Duration</label>
+                        <p id="bookingDuration">--</p>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Confirm Booking
+                </button>
+
+                <div id="bookingMessage"
+                     role="status"
+                     aria-live="polite"></div>
+
+            </form>
+
+        </section>
+
+        <!-- Seminar Room Schedule -->
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Seminar Room Schedule</h2>
+
+                <div class="legend">
+                    <span class="legend-item">
+                        <span class="available-dot"></span>
+                        Available
+                    </span>
+
+                    <span class="legend-item">
+                        <span class="booked-dot"></span>
+                        Booked
+                    </span>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="scheduleTable">
+                    <thead id="scheduleHead"></thead>
+                    <tbody id="scheduleBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Room Reports -->
+        <section class="panel">
+
+            <h2>Room-wise Utilization</h2>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>Seminar Room</th>
+                            <th>Bookings</th>
+                            <th>Operating Hours</th>
+                            <th>Idle Duration</th>
+                            <th>Utilization</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="roomReportBody"></tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Booking Records -->
+        <section class="panel">
+
+            <h2>Booking Records</h2>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Lecturer</th>
+                            <th>Event</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                            <th>Duration</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingTableBody"></tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript Files -->
+    <script src="js/intervalTree.js"></script>
+    <script src="js/segmentTree.js"></script>
+    <script src="js/unionTree.js"></script>
+    <script src="js/bookingManager.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

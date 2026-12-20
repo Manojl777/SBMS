@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SBMS Testing</title>
+</head>
+<body>
+
+    <h2>SBMS Booking Manager Testing</h2>
+    <p>Open the browser console to view results.</p>
+
+    <script src="../js/intervalTree.js"></script>
+    <script src="../js/segmentTree.js"></script>
+    <script src="../js/unionTree.js"></script>
+    <script src="../js/bookingManager.js"></script>
+
+    <script>
+        const manager = new BookingManager();
+        const date = "2026-12-21";
+
+        // Test 1: Book Room 3 for three hours
+        console.log("Test 1:", manager.addBooking(
+            3, date, 600, 780,
+            "Lecturer 1", "Technical Seminar"
+        ));
+
+        // Test 2: Overlapping booking in Room 3
+        console.log("Test 2:", manager.addBooking(
+            3, date, 660, 720,
+            "Lecturer 2", "Workshop"
+        ));
+
+        // Test 3: Same time but different room
+        console.log("Test 3:", manager.addBooking(
+            2, date, 660, 720,
+            "Lecturer 3", "Guest Lecture"
+        ));
+
+        // Test 4: Occupancy at 11 AM
+        console.log("Occupancy:",
+            manager.getOccupancy(date, 660)
+        );
+
+        // Test 5: Room 3 report
+        console.log("Room 3 Report:",
+            manager.getRoomReport(3, date)
+        );
+
+        // Test 6: Overall block report
+        console.log("Block Report:",
+            manager.getBlockReport(date)
+        );
+
+        // Test 7: Cancel the first booking
+        console.log("Cancellation:",
+            manager.cancelBooking(1)
+        );
+
+        // Test 8: Check availability after cancellation
+        console.log("Room 3 Available:",
+            manager.isRoomAvailable(3, date, 600, 780)
+        );
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,652 @@
+
+/* =========================
+   Global Styles
+========================= */
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --navy: #172554;
+    --background: #f0f4ff;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --danger: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(
+        135deg, #f0f4ff, #f8fafc, #f5f3ff
+    );
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   Header
+========================= */
+
+.header {
+    background: linear-gradient(
+        120deg, #172554, #312e81, #4f46e5
+    );
+    color: white;
+    padding: 26px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 8px 30px #312e8126;
+}
+
+.branding h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.branding p {
+    color: #c7d2fe;
+    font-size: 14px;
+}
+
+.college-name {
+    padding: 12px 20px;
+    border: 1px solid #ffffff30;
+    background: #ffffff15;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   Main Container
+========================= */
+
+.container {
+    max-width: 1450px;
+    margin: 32px auto;
+    padding: 0 30px;
+}
+
+section {
+    margin-bottom: 28px;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.operating-hours {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.date-control {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.date-control label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   Dashboard Cards
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.stat-card {
+    padding: 24px;
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    box-shadow: 0 8px 24px #1e293b18;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.stat-card:nth-child(1) {
+    background: linear-gradient(135deg, #4338ca, #6366f1);
+}
+
+.stat-card:nth-child(2) {
+    background: linear-gradient(135deg, #047857, #10b981);
+}
+
+.stat-card:nth-child(3) {
+    background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+}
+
+.stat-card:nth-child(4) {
+    background: linear-gradient(135deg, #c2410c, #f59e0b);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #ffffff15;
+    right: -45px;
+    top: -55px;
+    pointer-events: none;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px #1e293b25;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+
+/* =========================
+   Content Panels
+========================= */
+
+.panel {
+    background: var(--white);
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid #e8ecf5;
+    box-shadow: 0 5px 24px #1e293b09;
+}
+
+.panel > h2 {
+    margin-bottom: 22px;
+}
+
+
+/* =========================
+   Booking Form
+========================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f8fafc;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+input:hover,
+select:hover {
+    border-color: #a5b4fc;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px #6366f119;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+.date-control input {
+    width: auto;
+    background: white;
+}
+
+#bookingDuration {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    background: #eef2ff;
+    color: var(--primary);
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   Buttons
+========================= */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.primary-button {
+    background: linear-gradient(
+        135deg, #4f46e5, #6366f1
+    );
+    color: white;
+    border: none;
+    border-radius: 13px;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 650;
+    box-shadow: 0 5px 14px #4f46e530;
+    transition: all 0.2s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px #4f46e545;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+.cancel-button,
+.cancel-btn {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.cancel-button:hover,
+.cancel-btn:hover {
+    background: #dc2626;
+    color: white;
+}
+
+
+/* =========================
+   Booking Messages
+========================= */
+
+#bookingMessage {
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#bookingMessage:empty {
+    display: none;
+}
+
+#bookingMessage.success {
+    background: #ecfdf5;
+    color: #047857;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid #a7f3d0;
+}
+
+#bookingMessage.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid #fecaca;
+}
+
+
+/* =========================
+   Schedule Legend
+========================= */
+
+.legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.available-dot,
+.booked-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.available-dot {
+    background: #a7f3d0;
+}
+
+.booked-dot {
+    background: #6366f1;
+}
+
+
+/* =========================
+   Seminar Room Schedule
+========================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+#scheduleTable {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: separate;
+    border-spacing: 5px;
+}
+
+#scheduleTable th {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 8px 2px;
+    white-space: nowrap;
+}
+
+#scheduleTable td {
+    height: 44px;
+    min-width: 48px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 11px;
+    transition: all 0.2s ease;
+}
+
+#scheduleTable .room-label {
+    background: #f1f5f9;
+    color: var(--navy);
+    font-weight: 700;
+    min-width: 85px;
+    padding: 10px;
+    white-space: nowrap;
+}
+
+#scheduleTable .available {
+    background: #d1fae5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+#scheduleTable .booked {
+    background: linear-gradient(
+        135deg, #4f46e5, #818cf8
+    );
+    color: white;
+}
+
+#scheduleTable .available:hover {
+    background: #a7f3d0;
+}
+
+#scheduleTable .booked:hover {
+    background: #4338ca;
+}
+
+
+/* =========================
+   Data Tables
+========================= */
+
+.data-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table th {
+    padding: 15px;
+    background: #eef2ff;
+    color: #4338ca;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.data-table th:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.data-table th:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.data-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #475569;
+}
+
+.data-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.empty-state {
+    padding: 30px !important;
+    text-align: center;
+    color: var(--muted);
+}
+
+
+/* =========================
+   Utilization Progress Bars
+========================= */
+
+.utilization-cell {
+    min-width: 130px;
+}
+
+.progress-track {
+    background: #e2e8f0;
+    width: 100%;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg, #6366f1, #a78bfa
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+
+/* =========================
+   Scrollbar
+========================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 1000px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .container {
+        padding: 0 15px;
+        margin: 22px auto;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .stat-card h3 {
+        font-size: 12px;
+    }
+
+    .stat-card p {
+        font-size: 26px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .panel {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .primary-button {
+        width: 100%;
+    }
+
+    .date-control {
+        width: 100%;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+/* Past time slots */
+
+#scheduleTable .past {
+    background: #e2e8f0;
+    color: #94a3b8;
+    border: 1px solid #cbd5e1;
+}
+
+/* Disabled controls */
+
+button:disabled,
+select:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+button:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
